@@ -1,0 +1,206 @@
+import type {
+  Category,
+  ProductWithCategory,
+  SiteSettings,
+} from "@/types/database";
+
+export const DEMO_SITE_SETTINGS: SiteSettings = {
+  id: 1,
+  company_name: "PhucAnHouse",
+  hotline: "0901 234 567",
+  zalo_phone: "0901234567",
+  messenger_url: "https://m.me/phucanhouse",
+  address: "Kho sỉ PhucAnHouse, TP. Hồ Chí Minh",
+  working_hours: "Thứ 2 – Thứ 7: 8:00 – 17:30",
+};
+
+export const DEMO_CATEGORIES: Category[] = [
+  { id: "cat-1", name: "Đồ bếp", slug: "do-bep", sort_order: 1 },
+  {
+    id: "cat-2",
+    name: "Lưu trữ thực phẩm",
+    slug: "luu-tru-thuc-pham",
+    sort_order: 2,
+  },
+  {
+    id: "cat-3",
+    name: "Tổ chức nhà cửa",
+    slug: "to-chuc-nha-cua",
+    sort_order: 3,
+  },
+  { id: "cat-4", name: "Vệ sinh", slug: "ve-sinh", sort_order: 4 },
+];
+
+export const DEMO_PRODUCTS: ProductWithCategory[] = [
+  {
+    id: "demo-1",
+    sku: "PAH-NB01",
+    name: "Bộ nồi Inox 304 đáy 3 lớp nắp kính cường lực",
+    slug: "bo-noi-inox-304-day-3-lop-nap-kinh",
+    category_id: "cat-1",
+    category: DEMO_CATEGORIES[0],
+    wholesale_price: 465000,
+    retail_price: 690000,
+    moq: 10,
+    unit: "Bộ",
+    packing_spec: "6 bộ / thùng carton 5 lớp",
+    short_description:
+      "Dùng được trên mọi loại bếp kể cả bếp từ, thành nồi dày giữ nhiệt đều.",
+    description:
+      "Bộ nồi Inox 304 nguyên khối gồm 3 kích thước phổ thông (16cm, 20cm, 24cm) phù hợp bán lẻ hộ gia đình và làm quà tặng doanh nghiệp. Đáy 3 lớp liền khối bắt từ nhanh, tay cầm tán đinh chắc chắn.",
+    specs: [
+      { label: "Chất liệu", value: "Inox 304 nguyên khối, nắp kính cường lực" },
+      { label: "Kích thước", value: "16cm, 20cm và 24cm" },
+      { label: "Độ dày đáy", value: "3 lớp liền khối (2.5mm)" },
+      {
+        label: "Bảo hành sỉ",
+        value: "Đổi mới lỗi nhà sản xuất trong 30 ngày",
+      },
+    ],
+    thumbnail_url: null,
+    gallery_urls: [],
+    status: "active",
+    created_at: "2026-12-08T10:00:00Z",
+  },
+  {
+    id: "demo-2",
+    sku: "PAH-LT04",
+    name: "Hộp đựng thực phẩm thủy tinh Borosilicate 1040ml",
+    slug: "hop-dung-thuc-pham-thuy-tinh-1040ml",
+    category_id: "cat-2",
+    category: DEMO_CATEGORIES[1],
+    wholesale_price: 54000,
+    retail_price: 89000,
+    moq: 24,
+    unit: "Hộp",
+    packing_spec: "24 hộp / thùng (có vách ngăn chống vỡ)",
+    short_description:
+      "Chịu nhiệt đến 400°C, dùng an toàn trong lò vi sóng và máy rửa chén.",
+    description:
+      "Hộp thủy tinh Borosilicate chịu sốc nhiệt cao, gioăng silicone tháo rời dễ vệ sinh, khóa gài 4 cạnh kín nước tuyệt đối khi mang cơm hoặc bảo quản tủ lạnh.",
+    specs: [
+      {
+        label: "Chất liệu",
+        value: "Thủy tinh Borosilicate, nắp nhựa PP + gioăng silicone",
+      },
+      { label: "Dung tích", value: "1040ml" },
+      { label: "Màu gioăng", value: "Xanh rêu / Xám nhạt" },
+      { label: "Quy cách thùng", value: "24 hộp / thùng (14.2kg)" },
+    ],
+    thumbnail_url: null,
+    gallery_urls: [],
+    status: "active",
+    created_at: "2026-12-07T10:00:00Z",
+  },
+  {
+    id: "demo-3",
+    sku: "PAH-GN08",
+    name: "Bình giữ nhiệt chân không gia đình 1.5L lõi Inox 316",
+    slug: "binh-giu-nhiet-gia-dinh-1-5l-inox-316",
+    category_id: "cat-1",
+    category: DEMO_CATEGORIES[0],
+    wholesale_price: 138000,
+    retail_price: 225000,
+    moq: 15,
+    unit: "Bình",
+    packing_spec: "15 bình / thùng",
+    short_description:
+      "Giữ nóng 12 giờ, giữ lạnh 24 giờ, nút rót một chạm tiện dụng trên bàn ăn.",
+    description:
+      "Bình thủy cầm tay dung tích 1.5L phù hợp gia đình và văn phòng nhỏ. Lõi Inox 316 an toàn cho trà, cà phê và nước nóng cả ngày.",
+    specs: [
+      { label: "Lõi trong", value: "Inox 316 chống ăn mòn" },
+      { label: "Dung tích", value: "1.5 Lít" },
+      { label: "Màu sắc sẵn kho", value: "Trắng sứ, Xanh gốm, Xám đá" },
+      { label: "Trọng lượng", value: "680g / bình" },
+    ],
+    thumbnail_url: null,
+    gallery_urls: [],
+    status: "active",
+    created_at: "2026-12-06T10:00:00Z",
+  },
+  {
+    id: "demo-4",
+    sku: "PAH-KV02",
+    name: "Kệ gia vị 2 tầng thép sơn tĩnh điện chống gỉ",
+    slug: "ke-gia-vi-2-tang-thep-son-tinh-dien",
+    category_id: "cat-3",
+    category: DEMO_CATEGORIES[2],
+    wholesale_price: 92000,
+    retail_price: 155000,
+    moq: 20,
+    unit: "Cái",
+    packing_spec: "20 cái / thùng (đóng hộp phẳng dễ vận chuyển)",
+    short_description:
+      "Lắp ráp nhanh không cần khoan tường, chịu tải đến 15kg mỗi tầng.",
+    description:
+      "Kệ để bàn bếp 2 tầng thiết kế gọn gàng, bề mặt sơn tĩnh điện nhám chống bám dầu mỡ, dễ lau chùi. Đóng hộp phẳng giúp tối ưu chi phí vận chuyển cho đại lý tỉnh.",
+    specs: [
+      { label: "Chất liệu", value: "Thép carbon phủ sơn tĩnh điện 2 lớp" },
+      { label: "Kích thước", value: "35 x 20 x 38 cm" },
+      { label: "Tải trọng", value: "Tối đa 15kg / tầng" },
+      { label: "Màu sắc", value: "Đen mờ / Trắng ngà" },
+    ],
+    thumbnail_url: null,
+    gallery_urls: [],
+    status: "active",
+    created_at: "2026-12-05T10:00:00Z",
+  },
+  {
+    id: "demo-5",
+    sku: "PAH-VS03",
+    name: "Bộ cây lau nhà tự vắt 2 ngăn tách nước bẩn",
+    slug: "bo-cay-lau-nha-tu-vat-2-ngan",
+    category_id: "cat-4",
+    category: DEMO_CATEGORIES[3],
+    wholesale_price: null,
+    retail_price: 240000,
+    moq: 12,
+    unit: "Bộ",
+    packing_spec: "12 bộ / thùng",
+    short_description:
+      "Thiết kế thùng nhỏ gọn tiết kiệm diện tích, kèm 2 bông lau sợi microfiber.",
+    description:
+      "Bộ lau nhà thông minh tách biệt ngăn giặt và ngăn vắt khô, phù hợp căn hộ chung cư và nhà phố. Giá sỉ linh hoạt theo số lượng thùng nhập.",
+    specs: [
+      { label: "Chất liệu thùng", value: "Nhựa PP nguyên sinh dày dặn" },
+      { label: "Chiều dài cán", value: "128cm (Inox chống gỉ)" },
+      { label: "Phụ kiện kèm", value: "2 miếng bông lau microfiber" },
+      { label: "Ghi chú giá", value: "Giá sỉ tính theo bậc số lượng thùng" },
+    ],
+    thumbnail_url: null,
+    gallery_urls: [],
+    status: "active",
+    created_at: "2026-12-04T10:00:00Z",
+  },
+  {
+    id: "demo-6",
+    sku: "PAH-DB05",
+    name: "Bộ dao bếp 5 món thép không gỉ kèm đế gỗ tre",
+    slug: "bo-dao-bep-5-mon-thep-khong-gi-de-tre",
+    category_id: "cat-1",
+    category: DEMO_CATEGORIES[0],
+    wholesale_price: 215000,
+    retail_price: 349000,
+    moq: 10,
+    unit: "Bộ",
+    packing_spec: "10 bộ / thùng",
+    short_description:
+      "Lưỡi dao sắc bền, cán đúc liền thân chắc tay, phù hợp làm quà tặng gia dụng.",
+    description:
+      "Bộ 5 món đầy đủ cho gian bếp gia đình: dao chặt, dao thái, dao gọt trái cây, kéo cắt thực phẩm và đế cắm gỗ tre tự nhiên xử lý chống ẩm mốc.",
+    specs: [
+      {
+        label: "Thành phần",
+        value: "Dao chặt, dao thái, dao gọt, kéo bếp, đế cắm tre",
+      },
+      { label: "Chất liệu lưỡi", value: "Thép 3Cr13 không gỉ" },
+      { label: "Đóng gói", value: "Hộp màu riêng từng bộ" },
+      { label: "MOQ", value: "10 bộ" },
+    ],
+    thumbnail_url: null,
+    gallery_urls: [],
+    status: "active",
+    created_at: "2026-12-03T10:00:00Z",
+  },
+];
