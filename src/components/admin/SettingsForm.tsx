@@ -15,6 +15,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
     messenger_url: initial.messenger_url,
     address: initial.address,
     working_hours: initial.working_hours,
+    google_maps_url: initial.google_maps_url ?? "",
   });
   const [feedback, setFeedback] = useState<{
     type: "error" | "success";
@@ -132,6 +133,21 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
             onChange={(e) =>
               setForm((p) => ({ ...p, working_hours: e.target.value }))
             }
+            className="w-full px-3 py-2 text-sm rounded-lg border border-hair bg-porcelain focus:outline-none focus:border-sage"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="block text-xs font-medium text-charcoal">
+            Link Google Maps kho hàng (tùy chọn — để trống sẽ tự tìm theo địa chỉ kho)
+          </label>
+          <input
+            type="url"
+            value={form.google_maps_url}
+            onChange={(e) =>
+              setForm((p) => ({ ...p, google_maps_url: e.target.value }))
+            }
+            placeholder="https://maps.app.goo.gl/... hoặc link nhúng Google Maps"
             className="w-full px-3 py-2 text-sm rounded-lg border border-hair bg-porcelain focus:outline-none focus:border-sage"
           />
         </div>

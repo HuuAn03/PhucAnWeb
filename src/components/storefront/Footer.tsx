@@ -11,16 +11,39 @@ interface FooterProps {
   tNav: StorefrontDictionary["nav"];
 }
 
+function buildFooterMapUrls(settings: SiteSettings) {
+  const customUrl = settings.google_maps_url?.trim() || "";
+  const queryAddress = encodeURIComponent(
+    settings.address?.trim() || settings.company_name || "TP. Hồ Chí Minh"
+  );
+
+  const isEmbedUrl =
+    customUrl.includes("/maps/embed") || customUrl.includes("output=embed");
+
+  const embedSrc = isEmbedUrl
+    ? customUrl
+    : `https://maps.google.com/maps?q=${queryAddress}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+
+  const directionsHref =
+    customUrl && !isEmbedUrl
+      ? customUrl
+      : `https://www.google.com/maps/search/?api=1&query=${queryAddress}`;
+
+  return { embedSrc, directionsHref };
+}
+
 export function Footer({ settings, t, tNav }: FooterProps) {
+  const { embedSrc, directionsHref } = buildFooterMapUrls(settings);
+
   return (
     <footer
       id="lien-he"
       className="mt-auto forest-aurora text-white/90 border-t border-white/10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 text-sm">
-          {/* Brand column */}
-          <div className="md:col-span-5 space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-7 text-sm">
+          {/* Col 1: Brand (4 cols) */}
+          <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center shadow-sm">
                 <img
@@ -33,15 +56,15 @@ export function Footer({ settings, t, tNav }: FooterProps) {
                 {settings.company_name}
               </span>
             </div>
-            <p className="text-white/70 leading-relaxed max-w-md">{t.about}</p>
+            <p className="text-white/70 leading-relaxed max-w-sm">{t.about}</p>
             <div className="inline-flex items-center gap-2 text-xs text-amber-accent/90 bg-white/6 border border-white/10 rounded-full px-3.5 py-1.5">
-              <SparkleMark className="w-3.5 h-3.5" />
+              <SparkleMark className="w-3.5 h-3.5 shrink-0" />
               <span>{t.moqNote}</span>
             </div>
           </div>
 
-          {/* Quick links */}
-          <div className="md:col-span-3 space-y-3">
+          {/* Col 2: Quick links (2 cols) */}
+          <div className="lg:col-span-2 space-y-3">
             <div className="font-display font-medium text-white text-sm tracking-wide">
               {t.quickLinksTitle}
             </div>
@@ -73,8 +96,8 @@ export function Footer({ settings, t, tNav }: FooterProps) {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div className="md:col-span-4 space-y-3 text-white/75">
+          {/* Col 3: Contact (3 cols) */}
+          <div className="lg:col-span-3 space-y-3 text-white/75">
             <div className="font-display font-medium text-white text-sm tracking-wide">
               {t.contactTitle}
             </div>
@@ -121,6 +144,39 @@ export function Footer({ settings, t, tNav }: FooterProps) {
                 <span>{t.zaloLink}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
+            </div>
+          </div>
+
+          {/* Col 4: Harmonized Mini Map Card (3 cols) */}
+          <div className="lg:col-span-3">
+            <div className="rounded-2xl overflow-hidden border border-white/15 bg-white/[0.06] backdrop-blur-sm shadow-lg">
+              <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-white/10 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-medium text-white">
+                  <MapPin
+                    className="w-3.5 h-3.5 text-amber-accent shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{t.mapTitle}</span>
+                </span>
+                <a
+                  href={directionsHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-accent hover:text-white transition-colors whitespace-nowrap"
+                >
+                  <span>{t.mapDirections}</span>
+                  <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </div>
+              <div className="relative w-full h-44 lg:h-40 bg-forest-soft">
+                <iframe
+                  src={embedSrc}
+                  title={t.mapTitle}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full border-0 filter brightness-95 contrast-105"
+                />
+              </div>
             </div>
           </div>
         </div>

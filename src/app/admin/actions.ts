@@ -425,23 +425,46 @@ export async function saveSiteSettingsAction(input: {
   messenger_url: string;
   address: string;
   working_hours: string;
+  google_maps_url?: string;
 }): Promise<ActionResult> {
   try {
     const { supabase } = await requireAdmin();
-    const { error } = await supabase.from("site_settings").upsert(
-      {
-        id: 1,
-        company_name: input.company_name.trim() || "PhucAnHouse",
-        hotline: input.hotline.trim(),
-        zalo_phone: input.zalo_phone.trim(),
-        messenger_url: input.messenger_url.trim(),
-        address: input.address.trim(),
-        working_hours: input.working_hours.trim(),
-      },
-      { onConflict: "id" }
-    );
+    const basePayload = {
+      id: 1,
+      company_name: input.company_name.trim() || "PhucAnHouse",
+      hotline: input.hotline.trim(),
+      zalo_phone: input.zalo_phone.trim(),
+      messenger_url: input.messenger_url.trim(),
+      address: input.address.trim(),
+      working_hours: input.working_hours.trim(),
+    };
+    const mapsUrl = (input.google_maps_url ?? "").trim();
+
+    const { error } = await supabase
+      .from("site_settings")
+      .upsert({ ...basePayload, google_maps_url: mapsUrl }, { onConflict: "id" });
 
     if (error) {
+      // Fallback if 002_add_google_maps_url.sql has not been applied yet
+      if (error.message.includes("google_maps_url")) {
+        const { error: fallbackErr } = await supabase
+          .from("site_settings")
+          .upsert(basePayload, { onConflict: "id" });
+        if (fallbackErr) {
+          return {
+            ok: false,
+            message: `Không thể lưu cấu hình: ${fallbackErr.message}`,
+          };
+        }
+        revalidatePath("/");
+        revalidatePath("/san-pham");
+        revalidatePath("/admin/settings");
+        return {
+          ok: true,
+          message:
+            "Đã lưu thông tin liên hệ (riêng link Google Maps cần chạy thêm file 002_add_google_maps_url.sql trong Supabase SQL Editor).",
+        };
+      }
       return { ok: false, message: `Không thể lưu cấu hình: ${error.message}` };
     }
 

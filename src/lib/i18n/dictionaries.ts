@@ -116,6 +116,8 @@ export interface StorefrontDictionary {
     hotlinePrefix: string;
     zaloLink: string;
     moqNote: string;
+    mapTitle: string;
+    mapDirections: string;
   };
   quoteCart: {
     buttonLabel: string;
@@ -318,6 +320,8 @@ export const dictionaries: Record<Locale, StorefrontDictionary> = {
       hotlinePrefix: "Hotline",
       zaloLink: "Nhắn Zalo nhận bảng giá sỉ",
       moqNote: "Giá sỉ áp dụng theo số lượng tối thiểu (MOQ) từng mã hàng.",
+      mapTitle: "Bản đồ kho sỉ",
+      mapDirections: "Chỉ đường",
     },
     quoteCart: {
       buttonLabel: "Phiếu báo giá",
@@ -538,6 +542,8 @@ export const dictionaries: Record<Locale, StorefrontDictionary> = {
       hotlinePrefix: "Hotline",
       zaloLink: "Message on Zalo for price list",
       moqNote: "Wholesale pricing applies per item minimum order quantity (MOQ).",
+      mapTitle: "Warehouse Map",
+      mapDirections: "Directions",
     },
     quoteCart: {
       buttonLabel: "Quote List",
@@ -749,6 +755,8 @@ export const dictionaries: Record<Locale, StorefrontDictionary> = {
       hotlinePrefix: "热线",
       zaloLink: "通过 Zalo 获取批发价目表",
       moqNote: "批发价格按各单品最小起订量 (MOQ) 执行。",
+      mapTitle: "仓库位置",
+      mapDirections: "导航前往",
     },
     quoteCart: {
       buttonLabel: "询价单",

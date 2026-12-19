@@ -12,6 +12,7 @@ export const DEMO_SITE_SETTINGS: SiteSettings = {
   messenger_url: "https://m.me/phucanhouse",
   address: "Kho sỉ PhucAnHouse, TP. Hồ Chí Minh",
   working_hours: "Thứ 2 – Thứ 7: 8:00 – 17:30",
+  google_maps_url: "",
 };
 
 export const DEMO_CATEGORIES: Category[] = [

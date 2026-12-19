@@ -46,4 +46,5 @@ export interface SiteSettings {
   messenger_url: string;
   address: string;
   working_hours: string;
+  google_maps_url?: string;
 }
