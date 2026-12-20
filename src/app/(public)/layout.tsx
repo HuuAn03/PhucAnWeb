@@ -9,6 +9,7 @@ import { OnboardingTour } from "@/components/storefront/OnboardingTour";
 import { getSiteSettings } from "@/lib/data/storefront";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getStorefrontI18n } from "@/lib/i18n/locale";
+import { resolveGoogleMapsEmbedUrl } from "@/lib/maps";
 
 export default async function PublicLayout({
   children,
@@ -19,6 +20,10 @@ export default async function PublicLayout({
     getSiteSettings(),
     getStorefrontI18n(),
   ]);
+  const mapEmbedSrc = await resolveGoogleMapsEmbedUrl(
+    settings.google_maps_url,
+    settings.address
+  );
   const isDemoMode = !isSupabaseConfigured();
 
   return (
@@ -42,7 +47,12 @@ export default async function PublicLayout({
             isDemoMode={isDemoMode}
           />
           <main className="flex-1">{children}</main>
-          <Footer settings={settings} t={t.footer} tNav={t.nav} />
+          <Footer
+            settings={settings}
+            t={t.footer}
+            tNav={t.nav}
+            mapEmbedSrc={mapEmbedSrc}
+          />
           <QuoteCartDrawer
             settings={settings}
             t={t.quoteCart}

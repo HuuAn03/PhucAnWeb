@@ -9,9 +9,10 @@ interface FooterProps {
   settings: SiteSettings;
   t: StorefrontDictionary["footer"];
   tNav: StorefrontDictionary["nav"];
+  mapEmbedSrc?: string;
 }
 
-function buildFooterMapUrls(settings: SiteSettings) {
+function buildFooterDirectionsUrl(settings: SiteSettings) {
   const customUrl = settings.google_maps_url?.trim() || "";
   const queryAddress = encodeURIComponent(
     settings.address?.trim() || settings.company_name || "TP. Hồ Chí Minh"
@@ -20,20 +21,19 @@ function buildFooterMapUrls(settings: SiteSettings) {
   const isEmbedUrl =
     customUrl.includes("/maps/embed") || customUrl.includes("output=embed");
 
-  const embedSrc = isEmbedUrl
+  return customUrl && !isEmbedUrl
     ? customUrl
-    : `https://maps.google.com/maps?q=${queryAddress}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-
-  const directionsHref =
-    customUrl && !isEmbedUrl
-      ? customUrl
-      : `https://www.google.com/maps/search/?api=1&query=${queryAddress}`;
-
-  return { embedSrc, directionsHref };
+    : `https://www.google.com/maps/search/?api=1&query=${queryAddress}`;
 }
 
-export function Footer({ settings, t, tNav }: FooterProps) {
-  const { embedSrc, directionsHref } = buildFooterMapUrls(settings);
+export function Footer({ settings, t, tNav, mapEmbedSrc }: FooterProps) {
+  const queryAddress = encodeURIComponent(
+    settings.address?.trim() || settings.company_name || "TP. Hồ Chí Minh"
+  );
+  const embedSrc =
+    mapEmbedSrc ||
+    `https://maps.google.com/maps?q=${queryAddress}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  const directionsHref = buildFooterDirectionsUrl(settings);
 
   return (
     <footer

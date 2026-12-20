@@ -468,6 +468,7 @@ export async function saveSiteSettingsAction(input: {
       return { ok: false, message: `Không thể lưu cấu hình: ${error.message}` };
     }
 
+    revalidatePath("/", "layout");
     revalidatePath("/");
     revalidatePath("/san-pham");
     revalidatePath("/admin/settings");
